@@ -1,0 +1,23 @@
+{
+  "productName": "CloudPath",
+  "version": "1.0.0",
+  "identifier": "local.cloudpath.study",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": []
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app"
+    ],
+    "icon": [
+      "icons/icon.icns"
+    ],
+    "resources": [
+      "service/"
+    ]
+  }
+}

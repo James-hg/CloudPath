@@ -1,0 +1,200 @@
+.track b,
+.trail b {
+  background: var(--card);
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+}
+.here b {
+  background: #ff995d;
+  color: #183339;
+  border-color: #ff995d;
+  box-shadow: 0 0 0 5px #fa93542a;
+}
+.finished b {
+  background: #217866;
+  border-color: #217866;
+  color: white;
+}
+.journey button:disabled {
+  opacity: 0.35;
+}
+.trailLayout {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.trail {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 90% 0%, #f8b75e38, transparent 37%),
+    radial-gradient(ellipse at bottom left, #5ab9a141, transparent 42%),
+    radial-gradient(#778e892d 1px, transparent 1px) 0 0/16px 16px,
+    var(--tint);
+}
+.trail > svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.trail button {
+  width: 100%;
+  height: 100px;
+  position: relative;
+  padding: 0 calc(21% - 26px);
+  text-align: left;
+  gap: 12px;
+}
+.trail button:hover {
+  background: #ffffff18;
+}
+.trail button:nth-child(odd) {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.trail b {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  box-shadow: 0 4px 8px #132e3515;
+}
+.trail b svg {
+  width: 23px;
+  height: 23px;
+}
+.trail span {
+  background: var(--card);
+  padding: 9px 13px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #132e350a;
+}
+.trail button[aria-pressed="true"] span {
+  outline: 2px solid var(--teal);
+}
+.trail small,
+.chapter small {
+  display: block;
+  font-size: 11px;
+}
+.chapter {
+  position: sticky;
+  top: 16px;
+}
+.chapter progress {
+  background: var(--edge);
+  margin-bottom: 20px;
+}
+.chapter progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+.dark .eyebrow:not(.hero *) {
+  color: #ff995d;
+}
+@media (max-width: 800px) {
+  .trailLayout {
+    display: block;
+  }
+  .trail {
+    max-height: 340px;
+    overflow: auto;
+    margin-bottom: 14px;
+  }
+  .journey > .row {
+    flex-wrap: wrap;
+  }
+}
+.watch {
+  background: var(--tint);
+  padding: 16px;
+  line-height: 1.6;
+  border-radius: 12px;
+}
+.watch a {
+  font-size: 16px;
+}
+
+.routeViewport {
+  overflow-x: auto;
+  margin-top: 15px;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at bottom left, #56ab9220, transparent 60%),
+    radial-gradient(ellipse at top right, #ffb65521, transparent 60%),
+    radial-gradient(#83958829 1px, transparent 1px) 0 0/15px 15px,
+    var(--bg);
+}
+.track {
+  position: relative;
+  height: 250px;
+  margin-inline: 28px;
+}
+.switchbacks {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.track button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 13px;
+}
+.track button span {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 148px;
+  line-height: 1.32;
+  text-align: center;
+}
+.track button:nth-of-type(odd) span {
+  top: auto;
+  bottom: 46px;
+}
+.track button small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+}
+.track button:hover span,
+.track button[aria-current] span {
+  color: var(--teal);
+  font-weight: 800;
+}
+.track button:hover b,
+.track button:focus-visible b {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+.track button[aria-current] b {
+  background: var(--card);
+  border: 2px solid #ff964d;
+  box-shadow: 0 0 0 6px #fa93542a;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  margin-left: -8px;
+}
+.track button[aria-current]:nth-of-type(odd) span {
+  bottom: 50px;
+}
+.track button[aria-current]:nth-of-type(even) span {
+  top: 50px;
+}
+.track .hiker {
+  width: 44px;
+  height: 54px;
+  transform: translateY(-4px);
+}
