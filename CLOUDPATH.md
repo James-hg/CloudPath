@@ -50,12 +50,20 @@ Use Node 22, Maven, a JDK supporting Java 21, Rust and Xcode command line tools.
 
 To change the app, close the old desktop instance before launching the new build. Run `npm run package` and `npm run e2e` after changing the interface.
 
+## Web demo
+
+`npm run dev:web` and `npm run build:web` run Vite in `web` mode. In that mode `ui/backend.ts` uses `ui/browser.ts`, which keeps the workspace and up to five copies in the browser's local storage. If the browser blocks storage, the work lasts only until the page closes. In every other mode `ui/backend.ts` uses `ui/service.ts`, which calls the Java service.
+
+A first visit shows the sample from `ui/demo.ts`, with dates placed around the current day. The demo notice has **Start empty** and **Reset demo**. Each asks first, then replaces the visitor's notes, sessions and progress with an empty workspace or a fresh sample. Once the notice is hidden, both buttons are at the bottom of the page.
+
+`demo/head.ts` adds the description and link preview tags. `demo/public/` holds the preview image and `robots.txt`. The demo builds into `dist-web`, while the Mac app is built from `dist`, so the demo's storage, sample, notice and public files never end up in the Mac app's bundle.
+
 ## Code map
 
 - `ui/main.tsx` owns navigation, theme and the session dialog. Dashboard.tsx computes the overview and progress views.
 - `ui/course.ts` holds the sixteen weeks and checkpoint content. Lesson IDs come from array positions. Append in groups of three or migrate saved IDs before reordering existing rows. Each new row also needs a guide in `ui/materials.ts`, a reason in `ui/bank.ts` and, for each new week, an icon in `ui/Journey.tsx`.
 - `ui/Study.tsx` renders the roadmap, lesson and notebook. `ui/Planner.tsx` handles the calendar. Scheduling rules live in `ui/model.ts` and are tested in `tests/`.
-- `ui/store.ts` queues writes to the local API. StudyStore in `src/main/java/study/cloudpath/` uses one revisioned JSON document in SQLite for this single-user app. Keep the revision check if replacing storage later.
+- `ui/store.ts` queues writes to the backend chosen in `ui/backend.ts`. StudyStore in `src/main/java/study/cloudpath/` uses one revisioned JSON document in SQLite for this single-user app. Keep the revision check if replacing storage later.
 - `ui/bank.ts` holds the questions and `ui/services.ts` the service list. `ui/quiz.ts` scores quizzes, `ui/cards.ts` schedules flashcards and `ui/sim.ts` calculates the labs. `ui/Practice.tsx`, `ui/Labs.tsx` and `ui/Library.tsx` display them.
 - `ui/nav.ts` keeps the current page in the address, such as `#/lesson/4`, so refresh and Back work. `ui/parts.tsx` holds shared pieces, including dialogs and the error screen.
 - `ui/Search.tsx`, `ui/Timer.tsx`, `ui/Goal.tsx` and `ui/Progress.tsx` hold search, the timer, the weekly goal, and progress with backups.

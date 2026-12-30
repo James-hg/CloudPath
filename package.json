@@ -6,10 +6,13 @@
     "test": "tsx --test tests/*.test.ts",
     "dev": "vite",
     "build": "tsc --noEmit --noUnusedLocals && vite build",
+    "dev:web": "vite --mode web",
+    "build:web": "tsc --noEmit --noUnusedLocals && vite build --mode web",
+    "e2e:web": "node tests/web.e2e.mjs",
     "package": "npm run build && rm -rf target/classes/static && mvn -q package",
     "start": "java -jar target/cloudpath.jar",
     "desktop": "bash scripts/desktop.sh",
-    "format": "prettier --write ui tests vite.config.ts",
+    "format": "prettier --write ui tests demo vite.config.ts",
     "e2e": "node tests/e2e.mjs"
   },
   "dependencies": {

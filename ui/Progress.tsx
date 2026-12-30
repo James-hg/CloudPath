@@ -4,6 +4,7 @@ import { lessons, weeks, LESSONS } from "./course";
 import { plural, restore, type Study } from "./model";
 import { current, update, useStudy } from "./store";
 import { Dialog, saveFile } from "./parts";
+import { backend, WEB, type Backup } from "./backend";
 import { Readiness } from "./Practice";
 import { Goal } from "./Goal";
 import { go } from "./nav";
@@ -94,7 +95,6 @@ export function Progress({ now, actions }: { now: number; actions: Actions }) {
     </div>
   );
 }
-type Backup = { taken: string; revision: number };
 const count = (s: Study) =>
   [
     plural(Object.values(s.entries).filter((e) => e.done).length, "lesson") +
@@ -109,8 +109,8 @@ function Data() {
   const [chosen, choose] = useState<{ from: string; data: Study } | null>(null);
   const file = useRef<HTMLInputElement>(null);
   const refresh = () =>
-    fetch("/api/backups")
-      .then((r) => (r.ok ? r.json() : []))
+    backend
+      .backups()
       .then(fill)
       .catch(() => fill([]));
   useEffect(() => void refresh(), []);
@@ -128,11 +128,16 @@ function Data() {
   };
   async function replace() {
     // Keep the current state first, so a restore can itself be undone.
-    const res = await fetch("/api/backups", {
-      method: "POST",
-      headers: { "X-CloudPath": "1" },
-    }).catch(() => null);
-    if (!res?.ok) return say("Nothing was changed. The service did not reply.");
+    try {
+      await backend.backupNow();
+    } catch {
+      return say(
+        "Nothing was changed. " +
+          (WEB
+            ? "This browser could not keep a copy first."
+            : "The service did not reply."),
+      );
+    }
     update({ quiz: null, timer: null, ...chosen!.data });
     choose(null);
     say("Restored. Your previous version is in the list below.");
@@ -142,8 +147,9 @@ function Data() {
     <section>
       <h2>Your data</h2>
       <p>
-        CloudPath keeps a copy from the start of each day you study. Save a file
-        to keep one somewhere else.
+        {WEB
+          ? "Your work stays in this browser, along with a few earlier copies. Clearing site data removes them all, so save a file to keep one somewhere else."
+          : "CloudPath keeps a copy from the start of each day you study. Save a file to keep one somewhere else."}
       </p>
       <div className="row wrap">
         <button
@@ -182,13 +188,12 @@ function Data() {
             <button
               key={b.taken}
               className="line"
-              onClick={async () => {
-                const res = await fetch(
-                  "/api/backups/" + encodeURIComponent(b.taken),
-                ).catch(() => null);
-                if (res?.ok) preview(b.taken, await res.text());
-                else say("That copy could not be opened.");
-              }}
+              onClick={() =>
+                backend.backup(b.taken).then(
+                  (text) => preview(b.taken, text),
+                  () => say("That copy could not be opened."),
+                )
+              }
             >
               {b.taken}
               <small>Preview</small>

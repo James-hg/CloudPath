@@ -14,6 +14,7 @@ import {
   type Usage,
 } from "./sim";
 import { Tabs } from "./parts";
+import { WEB } from "./backend";
 import { go } from "./nav";
 
 export const labs: [string, string][] = [
@@ -28,8 +29,9 @@ export function Labs({ detail }: { detail: string }) {
   return (
     <>
       <p>
-        Experiment without an AWS account. These are simplified models that run
-        on this Mac, so nothing here can create a charge.
+        Experiment without an AWS account. These are simplified models that run{" "}
+        {WEB ? "in your browser" : "on this Mac"}, so nothing here can create a
+        charge.
       </p>
       <Tabs items={labs} active={active} pick={(id) => go("labs", id)} />
       {active === "" && <Policy />}

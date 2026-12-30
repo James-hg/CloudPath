@@ -33,6 +33,28 @@ Open [CloudPath on port 17843](http://127.0.0.1:17843/). The first build downloa
 
 For a first session, open **Calendar**, drag across a free hour and save the suggested study plan. Select a lesson, start its timer and write down your answer before taking the checkpoint. Press **⌘K** to find a lesson, service, lab or note.
 
+## Web demo
+
+The same interface also builds as a static site for showing the app. It has no backend and no account. Each visitor's data stays in their own browser, and the first visit shows sample progress. Clearing site data removes it, so use **Save backup** to keep a copy.
+
+The demo needs Node.js and npm, but not Java or Maven. After `npm ci`, run it locally.
+
+```sh
+npm run dev:web
+```
+
+Build the site into `dist-web`, then test that build in Google Chrome.
+
+```sh
+npm run build:web
+```
+
+```sh
+npm run e2e:web
+```
+
+To deploy it on Vercel, import the GitHub repository as a new project. The install command, build command, output folder and response headers come from `vercel.json`.
+
 ## Build the Mac app
 
 Install Rust with Cargo and the Xcode command line tools. After `npm ci`, run the following from the project root.
@@ -57,16 +79,21 @@ React and TypeScript render the interface. Spring Boot serves the frontend and h
 | Location | Responsibility |
 | --- | --- |
 | [ui](ui/) | Screens, lesson content, scheduling and practice logic |
+| [ui/backend.ts](ui/backend.ts) | Chooses local service storage or browser storage |
+| [demo](demo/) | Extra page tags, preview image and robots.txt for the web demo |
 | [src/main/java](src/main/java/study/cloudpath/) | Local HTTP API and SQLite persistence |
 | [src-tauri](src-tauri/) | Desktop launcher and packaging configuration |
 | [tests](tests/) | TypeScript unit tests and Chrome integration tests |
 
 Run `npm run dev` in a second terminal while the Java service is running for live frontend changes. Use the URL Vite prints.
 
-| Command | Checks |
+| Command | What it does |
 | --- | --- |
-| `npm test` | Scheduling, quizzes, flashcards, simulations and workspace merging |
-| `npm run package` | TypeScript checks, production build, Maven tests and executable JAR |
-| `npm run e2e` | Packaged app in Google Chrome with temporary study data. Run the package step first. |
+| `npm test` | Checks scheduling, quizzes, flashcards, simulations, workspace merging, browser storage and the demo sample |
+| `npm run package` | Runs TypeScript checks, the production build and Maven tests, and builds the JAR |
+| `npm run e2e` | Tests the packaged app in Google Chrome with temporary study data. Run the package step first. |
+| `npm run dev:web` | Runs the web demo with live changes |
+| `npm run build:web` | Runs TypeScript checks and builds the web demo into `dist-web` |
+| `npm run e2e:web` | Tests the built demo in Google Chrome. Run `npm run build:web` first. |
 
 See the [user and developer guide](CLOUDPATH.md) for keyboard shortcuts, backup behavior and how to extend the curriculum. The [standalone study plan](ROADMAP.md) covers the first ten weeks.
