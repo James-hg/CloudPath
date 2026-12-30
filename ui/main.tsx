@@ -20,7 +20,15 @@ import {
 import { format } from "date-fns";
 import { lessons, LESSONS } from "./course";
 import { freeSlot, newBlock, nextHour, type Block } from "./model";
-import { update, load, loaded, flush, useStudy, useStatus } from "./store";
+import {
+  update,
+  load,
+  loaded,
+  flush,
+  useStudy,
+  useStatus,
+  useResets,
+} from "./store";
 import { Dashboard } from "./Dashboard";
 import { Progress } from "./Progress";
 import { Planner, Session } from "./Planner";
@@ -31,6 +39,8 @@ import { Services } from "./Library";
 import { Search } from "./Search";
 import { TimerPill } from "./Timer";
 import { Safe } from "./parts";
+import { WEB } from "./backend";
+import { DemoBar } from "./DemoBar";
 import { go, pages, useRoute } from "./nav";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
@@ -157,6 +167,7 @@ function App() {
         </div>
       </aside>
       <main>
+        {WEB && <DemoBar />}
         <header className="row">
           <button
             className="fold"
@@ -221,6 +232,7 @@ function App() {
             )}
           </Safe>
         </div>
+        {WEB && <DemoBar foot />}
       </main>
       {block && (
         <Session
@@ -234,8 +246,12 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  <Safe page="">
-    <App />
-  </Safe>,
-);
+// A reset rebuilds the screen, so no open quiz, draft or list carries over.
+function Root() {
+  return (
+    <Safe key={useResets()} page="">
+      <App />
+    </Safe>
+  );
+}
+createRoot(document.getElementById("root")!).render(<Root />);

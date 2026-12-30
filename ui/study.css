@@ -472,9 +472,18 @@ article pre {
   white-space: nowrap;
 }
 .dark .number,
+.dark .badge,
 .dark .empty > svg {
   background: var(--tint);
   color: var(--teal);
+}
+.dark .stats section:nth-child(2) .badge {
+  background: #4a3328;
+  color: #ffac78;
+}
+.dark .stats section:last-child .badge {
+  background: #37355a;
+  color: #c4b7f5;
 }
 .dark .answer.correct .number,
 .dark .answer.chosen .number {

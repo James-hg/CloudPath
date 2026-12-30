@@ -7,6 +7,7 @@ import {
 } from "react";
 import { X, ArrowUpRight } from "lucide-react";
 import { current } from "./store";
+import { backend, WEB } from "./backend";
 
 // The desktop shell opens links in the default browser. A browser needs a tab.
 const desktop = "cloudpathDesktop" in window || "__TAURI_INTERNALS__" in window;
@@ -128,26 +129,9 @@ export function Dialog({
     </div>
   );
 }
-// Save text through the local service, which writes a new file in Downloads.
-export async function saveFile(
-  name: string,
-  type: "md" | "json",
-  text: string,
-) {
-  try {
-    const res = await fetch(
-      "/api/export?" + new URLSearchParams({ name, type }),
-      {
-        method: "POST",
-        headers: { "X-CloudPath": "1", "Content-Type": "text/plain" },
-        body: text,
-      },
-    );
-    return res.ok ? "Saved to " + (await res.text()) : "Export failed";
-  } catch {
-    return "Export failed";
-  }
-}
+// The Mac app writes a new file in Downloads. The web demo downloads one.
+export const saveFile = (name: string, type: "md" | "json", text: string) =>
+  backend.export(name, type, text).catch(() => "Export failed");
 // A broken page should never look like lost work.
 export class Safe extends Component<
   { children: ReactNode; page: string },
@@ -170,8 +154,9 @@ export class Safe extends Component<
       <section role="alert">
         <h2>This page could not be shown</h2>
         <p>
-          Your saved work is still on this Mac. Open another page, or save a
-          backup and reload. Details: {this.state.error.message}
+          Your saved work is still {WEB ? "in this browser" : "on this Mac"}.
+          Open another page, or save a backup and reload. Details:{" "}
+          {this.state.error.message}
         </p>
         <div className="row">
           <button className="primary" onClick={() => location.reload()}>
